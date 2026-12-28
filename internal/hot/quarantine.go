@@ -127,9 +127,9 @@ func (s *Store) scanQuarantineKeys(ctx context.Context) ([]string, error) {
 	)
 	scan := func(ctx context.Context, c *redis.Client) error {
 		iter := c.Scan(ctx, 0, pattern, 1000).Iterator()
-		for iter.Next(ctx) {
+		for key := range iter.Vals(ctx) {
 			mu.Lock()
-			keys = append(keys, iter.Val())
+			keys = append(keys, key)
 			mu.Unlock()
 		}
 		return iter.Err()
