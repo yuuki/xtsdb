@@ -259,8 +259,8 @@ func cleanupRedis(t *testing.T, cfg *config.Config) {
 	defer client.Close()
 	del := func(ctx context.Context, c *redis.Client) error {
 		iter := c.Scan(ctx, 0, cfg.Storage.KeyPrefix+":*", 1000).Iterator()
-		for iter.Next(ctx) {
-			c.Del(ctx, iter.Val())
+		for key := range iter.Vals(ctx) {
+			c.Del(ctx, key)
 		}
 		return iter.Err()
 	}

@@ -51,8 +51,8 @@ func deleteKeys(t testing.TB, client redis.UniversalClient, prefix string) {
 	ctx := context.Background()
 	del := func(ctx context.Context, c *redis.Client) error {
 		iter := c.Scan(ctx, 0, prefix+":*", 1000).Iterator()
-		for iter.Next(ctx) {
-			c.Del(ctx, iter.Val())
+		for key := range iter.Vals(ctx) {
+			c.Del(ctx, key)
 		}
 		return iter.Err()
 	}

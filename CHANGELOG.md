@@ -9,6 +9,12 @@ made.
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.5 and golang.org/x/net 0.64.0, which fix the
+  vulnerabilities govulncheck reports for Go 1.27.4 and x/net 0.62.0
+  (GO-2026-7038, GO-2026-7039, GO-2026-7051, GO-2026-7052 among them).
+
 ## [2.0.0] - 2026-11-11
 
 xtsdb 2.0.0 is a ground-up rewrite of the 0.x proof of concept. Its storage
