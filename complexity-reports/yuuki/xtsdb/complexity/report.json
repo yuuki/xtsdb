@@ -1,9 +1,9 @@
 {
   "repository": "yuuki/xtsdb/complexity",
   "ref": "refs/heads/main",
-  "commit": "0398336c816250764e9e970fc774ddc88c295709",
+  "commit": "04670959398305d9178dd3e779c64d67cc237feb",
   "base_ref": "refs/heads/main",
-  "timestamp": "2026-11-15T01:54:26.432771465Z",
+  "timestamp": "2026-12-28T11:53:15.563626492Z",
   "custom_metrics": [
     {
       "key": "code_complexity",
