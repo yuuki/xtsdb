@@ -32,7 +32,7 @@ jobs:
       # The release targets, and the build without the TiKV backend.
       - name: Cross-build
         run: make cross
-      - uses: golangci/golangci-lint-action@v9.3.0
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.15.0
       - name: go.mod is tidy
